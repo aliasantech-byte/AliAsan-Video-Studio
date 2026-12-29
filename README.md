@@ -23,7 +23,7 @@ npm install
 npm run render:both
 ```
 
-برای رندر محلی، فایل `public/voiceover.mp3` باید از قبل وجود داشته باشد. در GitHub Actions این فایل به‌صورت خودکار با صدای فارسی تولید می‌شود.
+برای رندر محلی، چهار فایل `public/voice-1.mp3` تا `public/voice-4.mp3` باید از قبل وجود داشته باشند. در GitHub Actions این فایل‌ها به‌صورت خودکار با صدای فارسی تولید می‌شوند.
 
 ## GitHub Actions
 از تب Actions گردش‌کار **Render AliAsan Promo** را اجرا کنید. پس از پایان موفق، هر دو MP4 در Artifacts قرار می‌گیرند.
