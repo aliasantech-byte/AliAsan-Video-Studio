@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import '@fontsource/vazirmatn/400.css';
 import '@fontsource/vazirmatn/500.css';
 import '@fontsource/vazirmatn/700.css';
@@ -41,11 +41,11 @@ export const Promo: React.FC = () => {
   const intro = spring({frame,fps:30,config:{damping:18,stiffness:65}});
   const phoneWidth = vertical?Math.min(width*.66,610):Math.min(height*.42,430);
   const phoneHeight = phoneWidth*1.92;
-  const showPhone = frame<450;
+  const showPhone = true;
   const fade = (a:number,b:number)=>interpolate(frame,[a,a+18,b-18,b],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
   const narration = frame<150?pages[0].voice:frame<300?pages[1].voice:frame<450?pages[2].voice:'برای آموزش‌ها و خدمات بیشتر، علی آسان را دنبال کنید.';
   return <AbsoluteFill style={{background:'radial-gradient(ellipse at 50% 35%,#153b68 0%,#091c39 42%,#020815 100%)',overflow:'hidden',fontFamily:'Vazirmatn',color:WHITE}}>
-    <AbsoluteFill style={{opacity:.25,backgroundImage:'linear-gradient(rgba(60,153,235,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(60,153,235,.16) 1px,transparent 1px)',backgroundSize:vertical?'58px 58px':'76px 76px',transform:'perspective(700px) rotateX(62deg) scale(1.5)',transformOrigin:'bottom'}}/>
+    <Audio src={staticFile('voiceover.mp3')} volume={0.92}/>\n    <AbsoluteFill style={{opacity:.25,backgroundImage:'linear-gradient(rgba(60,153,235,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(60,153,235,.16) 1px,transparent 1px)',backgroundSize:vertical?'58px 58px':'76px 76px',transform:'perspective(700px) rotateX(62deg) scale(1.5)',transformOrigin:'bottom'}}/>
     {Array.from({length:34},(_,i)=><div key={i} style={{position:'absolute',left:`${(i*31.7+frame*.12)%100}%`,top:`${(i*19.3+frame*.055)%100}%`,width:3+i%3,height:3+i%3,borderRadius:20,background:i%3===0?GOLD:BLUE,opacity:.45,boxShadow:'0 0 12px currentColor'}}/>)}
     <div style={{position:'absolute',top:vertical?'4%':'5%',left:0,right:0,textAlign:'center',fontSize:vertical?19:17,letterSpacing:3,color:GOLD,fontWeight:700}}>ALIASAN  •  آموزش آسان تکنولوژی</div>
     {showPhone && <div style={{position:'absolute',left:'50%',top:vertical?'13%':'11%',transform:`translateX(-50%) scale(${interpolate(intro,[0,1],[.9,1],{extrapolateRight:'clamp'})})`,width:phoneWidth,height:phoneHeight,borderRadius:vertical?48:42,padding:10,boxSizing:'border-box',background:'linear-gradient(135deg,#d9e8ff,#506783 18%,#071326 55%,#a7c5e9)',boxShadow:'0 30px 90px rgba(0,0,0,.62),0 0 45px rgba(22,139,232,.25)'}}>
