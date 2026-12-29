@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import '@fontsource/vazirmatn/400.css';
 import '@fontsource/vazirmatn/500.css';
 import '@fontsource/vazirmatn/700.css';
@@ -52,7 +52,7 @@ export const Promo: React.FC = () => {
       <div style={{height:'100%',borderRadius:vertical?39:34,overflow:'hidden',border:'1px solid rgba(255,255,255,.24)',background:NAVY,position:'relative'}}>
         <div style={{position:'absolute',zIndex:3,top:8,left:'50%',transform:'translateX(-50%)',width:65,height:13,borderRadius:20,background:'#02050b'}}/>
         {scene===3?<div style={{height:'100%',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:18,boxSizing:'border-box',background:'radial-gradient(circle,#17477c,#06152d 70%)'}}>
-          <Img src={staticFile('logo/aliasan.png')} style={{width:'86%',height:'auto',objectFit:'contain',borderRadius:'50%'}}/>
+          <div style={{width:'72%',aspectRatio:'1',borderRadius:'50%',border:'5px solid #fff',background:'radial-gradient(circle at 35% 25%,#1767ba,#06152d 70%)',display:'flex',alignItems:'center',justifyContent:'center',boxShadow:'0 0 35px rgba(22,139,232,.55)'}}><div style={{fontSize:vertical?38:32,fontWeight:700,color:WHITE,textAlign:'center',lineHeight:1.6}}>علی<br/>آسان</div></div>
           <div style={{fontSize:vertical?24:20,fontWeight:700,color:WHITE,marginTop:18}}>ALIASAN را دنبال کنید</div>
         </div>:<PhoneScreen page={scene} frame={localFrame}/>}
       </div>
