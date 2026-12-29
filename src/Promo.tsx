@@ -39,7 +39,7 @@ export const Promo: React.FC = () => {
   const scene = frame<150?0:frame<300?1:frame<450?2:3;
   const localFrame = frame%150;
   const intro = spring({frame,fps:30,config:{damping:18,stiffness:65}});
-  const phoneWidth = vertical?Math.min(width*.66,610):Math.min(height*.42,430);
+  const phoneWidth = vertical?Math.min(width*.66,(height*.68)/1.92):Math.min((height*.56)/1.92,430);
   const phoneHeight = phoneWidth*1.92;
   const showPhone = true;
   const fade = (a:number,b:number)=>interpolate(frame,[a,a+18,b-18,b],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
