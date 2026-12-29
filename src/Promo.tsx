@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import '@fontsource/vazirmatn/400.css';
 import '@fontsource/vazirmatn/500.css';
 import '@fontsource/vazirmatn/700.css';
@@ -49,13 +49,14 @@ export const Promo: React.FC = () => {
     <Sequence from={150} durationInFrames={150}><Audio src={staticFile('voice-2.mp3')} volume={0.92}/></Sequence>
     <Sequence from={300} durationInFrames={150}><Audio src={staticFile('voice-3.mp3')} volume={0.92}/></Sequence>
     <Sequence from={450} durationInFrames={150}><Audio src={staticFile('voice-4.mp3')} volume={0.92}/></Sequence>
+    <Img src={staticFile('images/mobile-promo.png')} style={{position:'absolute',width:vertical?'100%':'55%',height:'100%',left:vertical?'0':'-5%',top:0,objectFit:'cover',opacity:0.10,filter:'blur(8px) saturate(1.2)'}}/>
     {Array.from({length:34},(_,i)=><div key={i} style={{position:'absolute',left:`${(i*31.7+frame*.12)%100}%`,top:`${(i*19.3+frame*.055)%100}%`,width:3+i%3,height:3+i%3,borderRadius:20,background:i%3===0?GOLD:BLUE,opacity:.45,boxShadow:'0 0 12px currentColor'}}/>)}
     <div style={{position:'absolute',top:vertical?'4%':'5%',left:0,right:0,textAlign:'center',fontSize:vertical?19:17,letterSpacing:3,color:GOLD,fontWeight:700}}>ALIASAN  •  آموزش آسان تکنولوژی</div>
     {showPhone && <div style={{position:'absolute',left:'50%',top:vertical?'13%':'11%',transform:`translateX(-50%) scale(${interpolate(intro,[0,1],[.9,1],{extrapolateRight:'clamp'})})`,width:phoneWidth,height:phoneHeight,borderRadius:vertical?48:42,padding:10,boxSizing:'border-box',background:'linear-gradient(135deg,#d9e8ff,#506783 18%,#071326 55%,#a7c5e9)',boxShadow:'0 30px 90px rgba(0,0,0,.62),0 0 45px rgba(22,139,232,.25)'}}>
       <div style={{height:'100%',borderRadius:vertical?39:34,overflow:'hidden',border:'1px solid rgba(255,255,255,.24)',background:NAVY,position:'relative'}}>
         <div style={{position:'absolute',zIndex:3,top:8,left:'50%',transform:'translateX(-50%)',width:65,height:13,borderRadius:20,background:'#02050b'}}/>
         {scene===3?<div style={{height:'100%',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:18,boxSizing:'border-box',background:'radial-gradient(circle,#17477c,#06152d 70%)'}}>
-          <div style={{width:'72%',aspectRatio:'1',borderRadius:'50%',border:'5px solid #fff',background:'radial-gradient(circle at 35% 25%,#1767ba,#06152d 70%)',display:'flex',alignItems:'center',justifyContent:'center',boxShadow:'0 0 35px rgba(22,139,232,.55)'}}><div style={{fontSize:vertical?38:32,fontWeight:700,color:WHITE,textAlign:'center',lineHeight:1.6}}>علی<br/>آسان</div></div>
+          <Img src={staticFile('logo/aliasan.png')} style={{width:'82%',height:'auto',maxHeight:'62%',objectFit:'contain',borderRadius:'50%',boxShadow:'0 0 35px rgba(22,139,232,.55)'}}/>
           <div style={{fontSize:vertical?24:20,fontWeight:700,color:WHITE,marginTop:18}}>ALIASAN را دنبال کنید</div>
         </div>:<PhoneScreen page={scene} frame={localFrame}/>}
       </div>
