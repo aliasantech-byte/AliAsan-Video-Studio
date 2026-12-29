@@ -21,11 +21,14 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
-      - name: Generate Persian voiceover
+      - name: Generate synchronized Persian voiceover
         run: |
           python -m pip install --upgrade pip edge-tts
           mkdir -p public
-          edge-tts --voice fa-IR-FaridNeural --text 'به علی آسان خوش آمدید. اینجا آموزش های تکنولوژی را ساده و کاربردی یاد می گیرید. با ابزارهای آسان موبایل، کارهای روزمره تان را ساده تر انجام دهید. برای آشنایی با خدمات دیجیتال و آموزش های بیشتر، علی آسان را دنبال کنید.' --write-media public/voiceover.mp3
+          edge-tts --voice fa-IR-FaridNeural --text 'به علی آسان خوش آمدید؛ آموزش تکنولوژی را ساده و کاربردی یاد بگیرید.' --write-media public/voice-1.mp3
+          edge-tts --voice fa-IR-FaridNeural --text 'ترفندهای موبایل، ویندوز، امنیت و هوش مصنوعی را قدم به قدم یاد بگیرید.' --write-media public/voice-2.mp3
+          edge-tts --voice fa-IR-FaridNeural --text 'با ابزارهای کاربردی و خدمات دیجیتال علی آسان، کارها را آسان تر کنید.' --write-media public/voice-3.mp3
+          edge-tts --voice fa-IR-FaridNeural --text 'برای آموزش ها و خدمات بیشتر، علی آسان را دنبال کنید.' --write-media public/voice-4.mp3
       - name: Render vertical and horizontal MP4
         run: npm run render:both
       - name: Upload MP4 outputs
